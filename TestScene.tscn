@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://d3cs6gmvtkmvs" path="res://Assets/Pandazole City Town Pack/Models/Prop_RoofWaterStore_01.fbx" id="16_2hywx"]
 [ext_resource type="PackedScene" uid="uid://cywn0hlqy0eo1" path="res://Assets/Pandazole City Town Pack/Models/Prop_RoofWaterStore_02.fbx" id="17_ifppr"]
 [ext_resource type="PackedScene" uid="uid://dey34cuy1sg0t" path="res://Assets/Pandazole City Town Pack/Models/Prop_StreetSign_Stop.fbx" id="20_asirl"]
-[ext_resource type="PackedScene" uid="uid://bww263b3qttsi" path="res://Assets/Traffic Light by Jarlan Perez - 5eb8E34txWa.glb" id="21_asirl"]
+[ext_resource type="PackedScene" uid="uid://b6tonib227dwo" path="res://Objects/TrafficLightEdited.tscn" id="22_iisml"]
 
 [sub_resource type="Sky" id="Sky_x2wly"]
 sky_material = ExtResource("1_cguwc")
@@ -1652,35 +1652,44 @@ transform = Transform3D(0.034793276, 0, -0.24756701, 0, 0.25, 0, 0.24756701, 0, 
 [node name="Prop_StreetSign_Stop4" parent="Signs" unique_id=875087914 instance=ExtResource("20_asirl")]
 transform = Transform3D(0.06470476, 0, 0.24148148, 0, 0.25, 0, -0.24148148, 0, 0.06470476, 7.934, 0.135, -70.79)
 
-[node name="Traffic Light by Jarlan Perez - 5eb8E34txWa" parent="Signs" unique_id=145150717 instance=ExtResource("21_asirl")]
-transform = Transform3D(0.25904867, 0, 0.20977348, 0, 0.33333334, 0, -0.20977348, 0, 0.25904867, -93.3877, 0.86054003, -24.318813)
+[node name="EditedTrafficLight3" parent="Signs" unique_id=1900208042 instance=ExtResource("22_iisml")]
+transform = Transform3D(0.38857293, 0, 0.31466016, 0, 0.5, 0, -0.31466016, 0, 0.38857293, -93.3877, 1.091, -24.318813)
 
-[node name="Traffic Light by Jarlan Perez - 5eb8E34txWa9" parent="Signs" unique_id=15703204 instance=ExtResource("21_asirl")]
-transform = Transform3D(-0.23775019, 0, -0.23363645, 0, 0.33333334, 0, 0.23363645, 0, -0.23775019, -89.94222, 0.86054003, -23.624355)
+[node name="EditedTrafficLight" parent="Signs" unique_id=586595636 instance=ExtResource("22_iisml")]
+transform = Transform3D(-0.3566252, 0, -0.35045466, 0, 0.5, 0, 0.35045466, 0, -0.3566252, -89.94222, 1.091, -23.624355)
 
-[node name="Traffic Light by Jarlan Perez - 5eb8E34txWa2" parent="Signs" unique_id=823453544 instance=ExtResource("21_asirl")]
-transform = Transform3D(-0.23570225, 0, -0.23570225, 0, 0.33333334, 0, 0.23570225, 0, -0.23570225, 16.949688, 0.86054003, -3.185646)
+[node name="EditedTrafficLight2" parent="Signs" unique_id=988130518 instance=ExtResource("22_iisml")]
+transform = Transform3D(-0.35355335, 0, -0.35355335, 0, 0.5, 0, 0.35355335, 0, -0.35355335, 16.949688, 1.091, -3.185646)
 
-[node name="Traffic Light by Jarlan Perez - 5eb8E34txWa10" parent="Signs" unique_id=1946031051 instance=ExtResource("21_asirl")]
-transform = Transform3D(0.20292047, 0, 0.2644511, 0, 0.33333334, 0, -0.2644511, 0, 0.20292047, 11.940718, 0.86054003, -4.418912)
+[node name="EditedTrafficLight4" parent="Signs" unique_id=2128430878 instance=ExtResource("22_iisml")]
+transform = Transform3D(0.30438069, 0, 0.3966767, 0, 0.5, 0, -0.3966767, 0, 0.30438069, 11.940718, 1.091, -4.418912)
 
-[node name="Traffic Light by Jarlan Perez - 5eb8E34txWa3" parent="Signs" unique_id=574932564 instance=ExtResource("21_asirl")]
-transform = Transform3D(-0.25156984, 0, 0.21868634, 0, 0.33333334, 0, -0.21868634, 0, -0.25156984, 13.92536, 0.86054003, -1.4322395)
+[node name="EditedTrafficLight5" parent="Signs" unique_id=1716288281 instance=ExtResource("22_iisml")]
+transform = Transform3D(-0.37735474, 0, 0.32802957, 0, 0.5, 0, -0.32802957, 0, -0.37735474, 13.92536, 1.091, -1.4322395)
 
-[node name="Traffic Light by Jarlan Perez - 5eb8E34txWa4" parent="Signs" unique_id=2004955466 instance=ExtResource("21_asirl")]
-transform = Transform3D(0.26267028, 0, -0.2052205, 0, 0.33333334, 0, 0.2052205, 0, 0.26267028, 14.893484, 0.86054003, -6.367831)
+[node name="EditedTrafficLight6" parent="Signs" unique_id=750425995 instance=ExtResource("22_iisml")]
+transform = Transform3D(0.39400536, 0, -0.30783075, 0, 0.5, 0, 0.30783075, 0, 0.39400536, 14.893484, 1.091, -6.367831)
 
-[node name="Traffic Light by Jarlan Perez - 5eb8E34txWa5" parent="Signs" unique_id=1725904104 instance=ExtResource("21_asirl")]
-transform = Transform3D(0.22519678, 0, 0.24575917, 0, 0.33333334, 0, -0.24575917, 0, 0.22519678, -67.07794, 0.86054003, -8.715738)
+[node name="EditedTrafficLight7" parent="Signs" unique_id=1448302653 instance=ExtResource("22_iisml")]
+transform = Transform3D(0.3377951, 0, 0.36863866, 0, 0.5, 0, -0.36863866, 0, 0.3377951, -67.07794, 1.091, -8.715738)
 
-[node name="Traffic Light by Jarlan Perez - 5eb8E34txWa6" parent="Signs" unique_id=1595790900 instance=ExtResource("21_asirl")]
-transform = Transform3D(-0.21868634, 0, -0.25156987, 0, 0.33333334, 0, 0.25156987, 0, -0.21868634, -62.053516, 0.86054003, -7.7259283)
+[node name="EditedTrafficLight8" parent="Signs" unique_id=653733727 instance=ExtResource("22_iisml")]
+transform = Transform3D(-0.32802945, 0, -0.37735477, 0, 0.5, 0, 0.37735477, 0, -0.32802945, -62.053516, 1.091, -7.7259283)
 
-[node name="Traffic Light by Jarlan Perez - 5eb8E34txWa7" parent="Signs" unique_id=1022171726 instance=ExtResource("21_asirl")]
-transform = Transform3D(-0.29011858, 0, 0.16414122, 0, 0.33333334, 0, -0.16414122, 0, -0.29011858, -64.65626, 0.86054003, -5.6717176)
+[node name="EditedTrafficLight9" parent="Signs" unique_id=271315331 instance=ExtResource("22_iisml")]
+transform = Transform3D(-0.43517783, 0, 0.24621183, 0, 0.5, 0, -0.24621183, 0, -0.43517783, -64.65626, 1.091, -5.6717176)
 
-[node name="Traffic Light by Jarlan Perez - 5eb8E34txWa8" parent="Signs" unique_id=131818253 instance=ExtResource("21_asirl")]
-transform = Transform3D(0.24575917, 0, -0.22519678, 0, 0.33333334, 0, 0.22519678, 0, 0.24575917, -63.80622, 0.86054003, -10.793348)
+[node name="EditedTrafficLight10" parent="Signs" unique_id=524425860 instance=ExtResource("22_iisml")]
+transform = Transform3D(0.36863866, 0, -0.3377951, 0, 0.5, 0, 0.3377951, 0, 0.36863866, -63.80622, 1.091, -10.793348)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=454643341]
 transform = Transform3D(0.08845925, -0.00789936, 0.9960485, 0, 0.9999686, 0.007930448, -0.9960798, -0.0007015215, 0.088456474, 309.59085, 20.317455, -734.2134)
+
+[node name="DatasetObjects" type="Node3D" parent="." unique_id=2010079526]
+transform = Transform3D(12, 0, 0, 0, 12, 0, 0, 0, 12, 0, 6.647, 0)
+
+[node name="EditedTrafficLight" parent="DatasetObjects" unique_id=2123428586 instance=ExtResource("22_iisml")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 0, 1.091, 0)
+
+[node name="Prop_StreetSign_Stop2" parent="DatasetObjects" unique_id=1635352181 instance=ExtResource("20_asirl")]
+transform = Transform3D(-1.0927846e-08, 0, 0.24999997, 0, 0.25, 0, -0.24999997, 0, -1.0927846e-08, 0, 0.185, 0)
