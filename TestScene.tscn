@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://d3cs6gmvtkmvs" path="res://Assets/Pandazole City Town Pack/Models/Prop_RoofWaterStore_01.fbx" id="16_2hywx"]
 [ext_resource type="PackedScene" uid="uid://cywn0hlqy0eo1" path="res://Assets/Pandazole City Town Pack/Models/Prop_RoofWaterStore_02.fbx" id="17_ifppr"]
 [ext_resource type="PackedScene" uid="uid://dey34cuy1sg0t" path="res://Assets/Pandazole City Town Pack/Models/Prop_StreetSign_Stop.fbx" id="20_asirl"]
+[ext_resource type="PackedScene" uid="uid://bpevj1ugfg51n" path="res://Objects/BusinessMan.tscn" id="22_5imwo"]
 [ext_resource type="PackedScene" uid="uid://b6tonib227dwo" path="res://Objects/TrafficLightEdited.tscn" id="22_iisml"]
 
 [sub_resource type="Sky" id="Sky_x2wly"]
@@ -43,10 +44,6 @@ albedo_color = Color(0.24322304, 0.25890788, 0.2655812, 1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=937632304]
 environment = SubResource("Environment_mncer")
-
-[node name="Player" parent="." unique_id=723211072 node_paths=PackedStringArray("object") instance=ExtResource("1_mncer")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.35612, 16.737535, -152.65427)
-object = NodePath("../Signs/Prop_StreetSign_Stop4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=108221774]
 transform = Transform3D(10000, 0, 0, 0, 2.71, 0, 0, 0, 10000, 3.151, 10.096, -185.265)
@@ -1682,14 +1679,28 @@ transform = Transform3D(-0.43517783, 0, 0.24621183, 0, 0.5, 0, -0.24621183, 0, -
 [node name="EditedTrafficLight10" parent="Signs" unique_id=524425860 instance=ExtResource("22_iisml")]
 transform = Transform3D(0.36863866, 0, -0.3377951, 0, 0.5, 0, 0.3377951, 0, 0.36863866, -63.80622, 1.091, -10.793348)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=454643341]
-transform = Transform3D(0.08845925, -0.00789936, 0.9960485, 0, 0.9999686, 0.007930448, -0.9960798, -0.0007015215, 0.088456474, 309.59085, 20.317455, -734.2134)
-
 [node name="DatasetObjects" type="Node3D" parent="." unique_id=2010079526]
 transform = Transform3D(12, 0, 0, 0, 12, 0, 0, 0, 12, 0, 6.647, 0)
 
 [node name="EditedTrafficLight" parent="DatasetObjects" unique_id=2123428586 instance=ExtResource("22_iisml")]
 transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 0, 1.091, 0)
 
+[node name="Player" parent="DatasetObjects/EditedTrafficLight" unique_id=723211072 node_paths=PackedStringArray("camera", "object", "objectMesh") instance=ExtResource("1_mncer")]
+transform = Transform3D(-7.285231e-09, 0, 0.16666667, 0, 0.16666667, 0, -0.16666667, 0, -7.285231e-09, 0, -0.4, 0)
+nrOfImages = 50
+camera = NodePath("Camera3D")
+object = NodePath("..")
+objectMesh = NodePath("../Node")
+
+[node name="Camera3D" type="Camera3D" parent="DatasetObjects/EditedTrafficLight/Player" unique_id=454643341]
+transform = Transform3D(0.08845925, -0.00789936, 0.9960485, 0, 0.9999686, 0.007930448, -0.9960798, -0.0007015215, 0.088456474, 0, 20, -5)
+
 [node name="Prop_StreetSign_Stop2" parent="DatasetObjects" unique_id=1635352181 instance=ExtResource("20_asirl")]
 transform = Transform3D(-1.0927846e-08, 0, 0.24999997, 0, 0.25, 0, -0.24999997, 0, -1.0927846e-08, 0, 0.185, 0)
+visible = false
+
+[node name="BusinessMan" parent="DatasetObjects" unique_id=1434089743 instance=ExtResource("22_5imwo")]
+transform = Transform3D(-1.7484556e-08, 0, 0.40000004, 0, 0.40000004, 0, -0.40000004, 0, -1.7484556e-08, 0, 0.394, 0)
+visible = false
+
+[editable path="DatasetObjects/EditedTrafficLight"]
