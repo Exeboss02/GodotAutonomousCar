@@ -4,19 +4,25 @@ extends Node3D
 @export var camera : Camera3D
 @export var object : Node3D
 @export var objectMesh : MeshInstance3D
+@export var subGuy : Node3D
 @onready var sub_vp: SubViewport = $SubViewport
 @onready var playerCamera : Camera3D = $SubViewport/OrbitRig/Camera3D
 @onready var orbitRig = $SubViewport/OrbitRig
+
+var distanceConstantValues = []
+var boundingBoxHeights = []
+var actualDistances = []
+var cameraPositions = []
 
 var basePosition
 var rotationStep
 
 var rng = RandomNumberGenerator.new()
 var counter = 0
-const path = "/home/exeboss/MinaFiler/GodotAutonomousCarTrainingImages/Trafficlights/Yellow/"
-const txtPath = "/home/exeboss/MinaFiler/GodotAutonomousCarTrainingImages/Trafficlights/Yellow/Descriptions/"
+const path = "/home/exeboss/MinaFiler/GodotAutonomousCarTrainingImages/Empty/"
+const txtPath = "/home/exeboss/MinaFiler/GodotAutonomousCarTrainingImages/Empty/Descriptions/"
 var positions = {}
-var currentClass = "yellow"
+var currentClass = "empty"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -40,6 +46,7 @@ func CaptureRawBytes() -> PackedByteArray:
 func SaveTXT(data):
 	#file.store_line("filename,width,height,class,xmin,ymin,xmax,ymax")
 	
+	var camIndex = 0
 	for fname in data:
 		var file = FileAccess.open(txtPath + fname + ".txt", FileAccess.WRITE)
 		
@@ -58,10 +65,29 @@ func SaveTXT(data):
 		var imgH = sub_vp.size.y
 		
 		#REMEMBER TO CHANGE THE INT FOR EACH CLASS!!!!
-		#0 is nothing class, 1 is red light etc
-		file.store_line("%d %.6f %.6f %.6f %.6f" % [3, xCenter / imgW, yCenter / imgH, width / imgW, height / imgH])
-		#file.store_line("%s,%d,%d, %s, %d, %d, %d, %d" % [fname + ".png", sub_vp.size.x, sub_vp.size.y, currentClass, actual_xmin, actual_ymin, actual_xmax, actual_ymax])
+		#0 is red light etc
+		#file.store_line("%d %.6f %.6f %.6f %.6f" % [4, xCenter / imgW, yCenter / imgH, width / imgW, height / imgH])
+		file.store_line("%s" % [""])
 		file.close()
+		
+		var actualDistance = (cameraPositions[camIndex] - object.global_position).length()
+		camIndex += 1
+		
+		var k = height * actualDistance
+		actualDistances.append(actualDistance)
+		distanceConstantValues.append(k)
+		boundingBoxHeights.append(height)
+		
+	#var file = FileAccess.open(txtPath + "distanceData" + ".csv", FileAccess.WRITE)
+	#var avarage_k = 0
+	#for constant in distanceConstantValues:
+		#avarage_k += constant
+	#avarage_k = avarage_k / len(distanceConstantValues)
+	#file.store_line("%s, %.4f" % ["Avarage k: ", avarage_k])
+	#
+	#for i in range (0, nrOfImages):
+		#file.store_line("%d, %d" % [actualDistances[i], avarage_k / boundingBoxHeights[i]])
+	#file.close()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -73,6 +99,7 @@ func _process(delta: float) -> void:
 		playerCamera.position = Vector3(randomX, randomY, randomZ)
 		object.rotation.y += rotationStep
 		orbitRig.rotation.y = object.rotation.y
+		subGuy.rotation.y += 0.54
 		
 		var minimum = Vector3(INF, INF, INF)
 		var maximum = Vector3(-INF, -INF, -INF)
@@ -118,7 +145,11 @@ func _process(delta: float) -> void:
 		positions[imageName] = [min_pos_2d, max_pos_2d]
 		counter += 1
 		
+		cameraPositions.append(playerCamera.global_position)
+		
 	if counter == nrOfImages:
 		SaveTXT(positions)
 		counter += 1
+		
+		
 	
