@@ -1727,9 +1727,6 @@ transform = Transform3D(12, 0, 0, 0, 12, 0, 0, 0, 12, 0, 6.647, 0)
 transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 0, 1.091, 0)
 visible = false
 
-[node name="GreenBlock" parent="DatasetObjects/EditedTrafficLight" index="3" unique_id=394761520]
-visible = true
-
 [node name="Player" parent="DatasetObjects/EditedTrafficLight" unique_id=723211072 node_paths=PackedStringArray("camera", "object", "objectMesh", "subGuy") instance=ExtResource("1_mncer")]
 transform = Transform3D(-7.285231e-09, 0, 0.16666667, 0, 0.16666667, 0, -0.16666667, 0, -7.285231e-09, 0, -0.4, 0)
 nrOfImages = 600

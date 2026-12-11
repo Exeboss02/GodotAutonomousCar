@@ -310,5 +310,4 @@ mesh = SubResource("ArrayMesh_g0cdp")
 
 [node name="GreenBlock" type="MeshInstance3D" parent="." unique_id=394761520]
 transform = Transform3D(0.06, 0, 0, 0, 0, -0.06, 0, 0.004999999, 0, 0, -0.089999996, -0.068)
-visible = false
 mesh = SubResource("ArrayMesh_lfcwu")
